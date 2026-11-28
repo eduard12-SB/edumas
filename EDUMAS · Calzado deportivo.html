@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDUMAS · Calzado deportivo</title>
+<meta name="description" content="Catálogo de calzado deportivo: futsal losa y fútbol gras. Pedidos por WhatsApp con entrega en Huamanga.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Barlow',system-ui,sans-serif;background:#F5F1E6;color:#2B2B2B}
+  .fh{font-family:'Barlow Condensed','Barlow',sans-serif;letter-spacing:.01em}
+  :focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
+  .pop{animation:pop .18s ease-out}
+  @keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  button:disabled{opacity:.4;cursor:not-allowed}
+</style>
+</head>
+<body class="min-h-screen pb-32">
+
+<header class="max-w-7xl mx-auto px-4 pt-8 pb-4 flex flex-col items-center text-center gap-3">
+  <div class="flex items-center gap-3">
+    <div class="w-14 h-14 rounded-2xl bg-[#2B2B2B] text-[#D4AF37] fh text-3xl font-extrabold grid place-items-center" aria-hidden="true">ED</div>
+    <h1 class="fh text-5xl font-extrabold text-[#2B2B2B]">EDUMAS</h1>
+  </div>
+  <p class="text-[#7A7A7A]">Calzado deportivo · Futsal Losa y Fútbol Gras</p>
+  <div class="flex items-center gap-2">
+    <a id="hdrWa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=51921159119&text=Hola%20EDUMAS%2C%20vi%20su%20cat%C3%A1logo%20virtual%20y%20tengo%20una%20consulta."
+       class="inline-flex items-center gap-2 rounded-full bg-[#2B2B2B] text-white px-5 py-3 font-semibold hover:bg-[#B08D57] transition-colors">
+      <svg class="w-5 h-5 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.25.69-1.45 1.32-2 1.37-.51.05-1.16.07-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06s.77-2.17 1.04-2.47c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.41z"/></svg>
+      Escribir al +51 921 159 119
+    </a>
+    <button onclick="share()" aria-label="Compartir catálogo" class="w-12 h-12 grid place-items-center rounded-xl bg-white border border-[#e5e0d2] hover:border-[#B08D57] transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4">
+  <div class="sticky top-0 z-20 -mx-4 px-4 py-3 bg-[#F5F1E6]/95 backdrop-blur space-y-3">
+    <input id="q" type="search" autocomplete="off" oninput="S.q=this.value;draw()"
+      class="w-full rounded-full bg-white border border-[#e5e0d2] px-5 py-3 focus:border-[#D4AF37] outline-none" placeholder="Busca entre 0 modelos">
+    <div class="flex items-center gap-2 justify-between">
+      <div id="tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
+      <select id="sort" onchange="S.sort=this.value;draw()" aria-label="Ordenar" class="shrink-0 rounded-full bg-white border border-[#e5e0d2] px-3 py-2 text-sm">
+        <option value="rec">Recomendados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option>
+      </select>
+    </div>
+  </div>
+  <div id="grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 md:gap-5 mt-3"></div>
+  <p id="empty" class="hidden text-center text-[#7A7A7A] py-16">No encontramos modelos con esa búsqueda. Prueba con otra palabra o cambia de categoría.</p>
+</main>
+
+<a href="https://api.whatsapp.com/send/?phone=51921159119&text=Hola%20EDUMAS%2C%20vi%20su%20cat%C3%A1logo%20virtual%20y%20tengo%20una%20consulta." target="_blank" rel="noopener" aria-label="Abrir WhatsApp"
+   class="fixed right-4 bottom-4 z-30 w-14 h-14 rounded-full bg-[#25D366] grid place-items-center shadow-lg hover:scale-105 transition-transform">
+  <svg class="w-8 h-8 fill-white" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.25.69-1.45 1.32-2 1.37-.51.05-1.16.07-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06s.77-2.17 1.04-2.47c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.41z"/></svg>
+</a>
+<button id="bar" onclick="openCart()" class="hidden fixed right-4 bottom-20 z-30 rounded-full bg-[#2B2B2B] text-white px-5 py-3 font-semibold shadow-lg hover:bg-[#B08D57] transition-colors"></button>
+<div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 bottom-24 z-50 bg-[#2B2B2B] text-white text-sm rounded-full px-4 py-2 shadow-lg"></div>
+<div id="modal" class="hidden fixed inset-0 z-40 bg-[#2B2B2B]/60 p-3 md:p-6 overflow-y-auto" onclick="if(event.target===this)closeM()"></div>
+
+<script>
+/* ============ CONFIGURACIÓN ============
+   Pega aquí el enlace CSV público de tu Google Sheet (Archivo > Compartir > Publicar en la web > CSV).
+   Columnas: id, nombre, categoria, precio, tallas, imagenes, estado
+   - tallas: separadas por |  (ej. 38|39|40:130  → "40:130" fija un precio distinto para esa talla)
+   - imagenes: URLs separadas por |
+   - estado: activo | oferta | agotado (los agotados no se muestran)
+   - categoria: Futsal o Gras */
+const GOOGLE_SHEET_CSV_URL = "";
+const WA_NUMBER = "51921159119";
+const STORE = "EDUMAS";
+
+/* ============ UTILIDADES ============ */
+const $ = s => document.querySelector(s);
+const money = n => "S/ " + Number(n).toLocaleString("es-PE");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const baseUrl = () => location.origin === "null" || location.protocol === "file:" ? location.href.split("?")[0] : location.origin + location.pathname;
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let toastT;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.remove("hidden"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add("hidden"), 2200); }
+
+/* ============ DATOS DE EJEMPLO ============ */
+function shoe(c1, c2, v) {
+  const flip = v === 1 ? 'transform="translate(400 0) scale(-1 1)"' : v === 2 ? 'transform="translate(-120 -90) scale(1.5)"' : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ece7d8"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><g ${flip}><path d="M55 255Q62 170 130 160L172 192Q232 200 272 222Q346 236 348 272L348 290L55 290Z" fill="${c1}"/><path d="M130 160L172 192L150 215L112 188Z" fill="${c2}" opacity=".55"/><path d="M180 205L250 220M170 225L262 240" stroke="${c2}" stroke-width="6" stroke-linecap="round"/><path d="M50 290H352Q354 314 330 318H78Q50 318 50 290Z" fill="${c2}"/><ellipse cx="200" cy="350" rx="140" ry="8" fill="#2B2B2B" opacity=".08"/></g></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+const mk = (id, nombre, categoria, precio, tallas, c1, c2, estado = "activo") =>
+  ({ id, nombre, categoria, precio, tallas, imagenes: [0, 1, 2].map(v => shoe(c1, c2, v)).join("|"), estado });
+const SAMPLE = [
+  mk(1, "Nike Lunar Gato", "Futsal", 189, "38|39|40|41|42|43", "#2B2B2B", "#D4AF37"),
+  mk(2, "Adidas Top Sala", "Futsal", 159, "38|39|40|41|42", "#1F3A5F", "#F5F1E6", "oferta"),
+  mk(3, "Puma Ultra Gras", "Gras", 219, "39|40|41|42|43", "#C8402B", "#2B2B2B"),
+  mk(4, "Mizuno Morelia Neo", "Gras", 249, "40|41|42|43", "#7A7A7A", "#D4AF37"),
+  mk(5, "Joma Sala Max", "Futsal", 129, "38|39|40|41", "#2E7D5B", "#F5F1E6", "oferta"),
+  mk(6, "Umbro Velocita", "Gras", 179, "38|39|40|41|42", "#B08D57", "#2B2B2B"),
+  mk(7, "Kelme Precision", "Futsal", 139, "38|39|40|41|42|43", "#3B3B98", "#D4AF37"),
+  mk(8, "Nike Tiempo Legend", "Gras", 269, "39|40|41|42|43:279", "#111111", "#B08D57"),
+  mk(9, "Adidas Predator Club", "Gras", 199, "38|39|40|41|42", "#8E1B2E", "#F5F1E6", "oferta"),
+  mk(10, "Diadora Pichichi", "Futsal", 149, "38|39|40|41|42", "#E0A100", "#2B2B2B")
+];
+
+/* ============ CARGA DE PRODUCTOS ============ */
+function parseCSV(t) {
+  const rows = []; let r = [], c = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === "," || ch === ";") { r.push(c); c = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; r.push(c); rows.push(r); r = []; c = ""; }
+    else c += ch;
+  }
+  if (c || r.length) { r.push(c); rows.push(r); }
+  const h = (rows.shift() || []).map(x => norm(x.trim()));
+  return rows.filter(x => x.some(v => v.trim())).map(x => Object.fromEntries(h.map((k, i) => [k, (x[i] || "").trim()])));
+}
+function normalize(raw, idx) {
+  const estado = norm(raw.estado || "activo");
+  if (/agotado|oculto|inactivo/.test(estado)) return null;
+  const cat = /gras|futbol|cesped/.test(norm(raw.categoria || "")) ? "Gras" : "Futsal";
+  const precio = parseFloat(String(raw.precio).replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
+  const tallas = String(raw.tallas || "").split("|").map(s => s.trim()).filter(Boolean).map(s => {
+    const [t, p] = s.split(":"); return { t: t.trim(), p: p ? parseFloat(p) || precio : precio };
+  });
+  let imgs = String(raw.imagenes || "").split("|").map(s => s.trim()).filter(Boolean);
+  if (!imgs.length) imgs = [shoe("#2B2B2B", "#D4AF37", 0)];
+  const nombre = raw.nombre || "Modelo " + (idx + 1);
+  return { id: raw.id || idx + 1, nombre, slug: slug(nombre), cat, precio, tallas, imgs, oferta: estado === "oferta" };
+}
+async function loadProducts() {
+  let raw = SAMPLE;
+  if (GOOGLE_SHEET_CSV_URL) {
+    try {
+      const res = await fetch(GOOGLE_SHEET_CSV_URL);
+      if (!res.ok) throw new Error(res.status);
+      const rows = parseCSV(await res.text());
+      if (rows.length) raw = rows; else throw new Error("vacío");
+    } catch (e) { toast("No se pudo leer la hoja. Mostrando catálogo de respaldo."); }
+  }
+  S.p = raw.map(normalize).filter(Boolean);
+}
+
+/* ============ ESTADO ============ */
+const S = { p: [], cat: "todo", q: "", sort: "rec" };
+let C = store.get("edumas_cart", []);
+let F = store.get("edumas_form", { nombre: "", cel: "", zona: "" });
+let M = null;       // vista rápida {i,t,qty,img,zoom}
+let mode = null;    // 'view' | 'cart' | 'share'
+const saveCart = () => { store.set("edumas_cart", C); bar(); };
+
+/* ============ LISTADO ============ */
+function filtered() {
+  let r = S.p.map((x, i) => ({ x, i })).filter(({ x }) => {
+    if (S.cat === "Futsal" || S.cat === "Gras") if (x.cat !== S.cat) return false;
+    if (S.cat === "oferta" && !x.oferta) return false;
+    if (!S.q) return true;
+    const hay = norm(x.nombre + " " + (x.cat === "Futsal" ? "futsal losa sala" : "futbol gras cesped"));
+    return norm(S.q).split(/\s+/).every(w => hay.includes(w));
+  });
+  if (S.sort === "asc") r.sort((a, b) => a.x.precio - b.x.precio);
+  if (S.sort === "desc") r.sort((a, b) => b.x.precio - a.x.precio);
+  return r;
+}
+function draw() {
+  const r = filtered();
+  $("#q").placeholder = `Busca entre ${S.p.length} modelos`;
+  const tabs = [["todo", "Todo"], ["Futsal", "Futsal / Losa"], ["Gras", "Fútbol / Gras"], ["oferta", "Ofertas"]];
+  $("#tabs").innerHTML = tabs.map(([k, l]) => {
+    const on = S.cat === k;
+    return `<button onclick="S.cat='${k}';draw()" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold border transition-colors ${on ? "bg-[#2B2B2B] text-white border-[#2B2B2B]" : "bg-white text-[#2B2B2B] border-[#e5e0d2] hover:border-[#B08D57]"}">${l}${on ? ` <span class="ml-1 text-[#D4AF37]">${r.length}</span>` : ""}</button>`;
+  }).join("");
+  $("#empty").classList.toggle("hidden", r.length > 0);
+  $("#grid").innerHTML = r.map(({ x, i }) => `
+    <article class="bg-white rounded-2xl shadow-[0_6px_20px_rgba(43,43,43,.08)] overflow-hidden flex flex-col">
+      <button onclick="openP(${i})" aria-label="Ver ${esc(x.nombre)}" class="group relative block aspect-square overflow-hidden bg-[#F5F1E6]">
+        <img src="${esc(x.imgs[0])}" alt="${esc(x.nombre)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        <span class="absolute top-2 left-2 text-[11px] font-semibold bg-white/90 text-[#B08D57] rounded-full px-2 py-0.5">${x.cat}</span>
+        ${x.oferta ? `<span class="absolute top-2 right-2 text-[11px] font-semibold bg-[#B08D57] text-white rounded-full px-2 py-0.5">Oferta</span>` : ""}
+      </button>
+      <div class="p-3 flex flex-col gap-2 flex-1">
+        <h3 class="fh text-xl font-extrabold uppercase leading-tight text-[#2B2B2B]">${esc(x.nombre)}</h3>
+        <div class="mt-auto flex items-center justify-between gap-2">
+          <span class="font-bold text-lg">${money(x.precio)}</span>
+          <button onclick="openP(${i})" class="rounded-full border border-[#B08D57] text-[#B08D57] hover:bg-[#B08D57] hover:text-white transition-colors px-3 py-1.5 text-sm font-semibold">Elegir talla</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+/* ============ MODALES ============ */
+function render() {
+  const el = $("#modal");
+  if (!mode) { el.classList.add("hidden"); el.innerHTML = ""; document.body.style.overflow = ""; return; }
+  const sc = $("#mbox") ? $("#mbox").scrollTop : 0;
+  el.classList.remove("hidden"); document.body.style.overflow = "hidden";
+  el.innerHTML = mode === "view" ? viewHTML() : mode === "cart" ? cartHTML() : shareHTML();
+  if ($("#mbox")) $("#mbox").scrollTop = sc;
+}
+const X = `<button onclick="closeM()" aria-label="Cerrar" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 border border-[#e5e0d2] grid place-items-center text-xl leading-none hover:border-[#B08D57]">×</button>`;
+function closeM(fromPop) {
+  if (mode === "view" && !fromPop && location.hash) history.pushState({}, "", location.pathname + location.search);
+  mode = null; M = null; render();
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && mode) closeM(); });
+
+/* --- Vista rápida --- */
+function openP(i, push = true) {
+  const x = S.p[i]; if (!x) return;
+  M = { i, t: x.tallas.length === 1 ? 0 : null, qty: 1, img: 0, zoom: 100 };
+  mode = "view"; render();
+  if (push) history.pushState({ ver: x.slug }, "", "#" + x.slug);
+}
+function viewHTML() {
+  const x = S.p[M.i], n = x.imgs.length, sel = M.t !== null ? x.tallas[M.t] : null;
+  const price = sel ? sel.p : x.precio;
+  const thumbs = n > 1 ? `<div class="flex gap-2 mt-3 overflow-x-auto">${x.imgs.map((s, k) => `<button onclick="M.img=${k};M.zoom=100;render()" aria-label="Foto ${k + 1}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 ${k === M.img ? "border-[#D4AF37]" : "border-transparent"}"><img src="${esc(s)}" alt="" class="w-full h-full object-cover"></button>`).join("")}</div>` : "";
+  const arrows = n > 1 ? `
+    <button onclick="gal(-1)" aria-label="Anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 grid place-items-center hover:bg-white">‹</button>
+    <button onclick="gal(1)" aria-label="Siguiente" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 grid place-items-center hover:bg-white">›</button>` : "";
+  return `<div id="mbox" class="pop relative bg-white rounded-2xl max-w-4xl mx-auto grid md:grid-cols-2 gap-6 p-4 md:p-6 shadow-2xl" role="dialog" aria-modal="true" aria-label="${esc(x.nombre)}">${X}
+    <div>
+      <div class="relative aspect-square rounded-xl overflow-hidden bg-[#F5F1E6]">
+        <img src="${esc(x.imgs[M.img])}" alt="${esc(x.nombre)}" class="w-full h-full object-cover transition-transform duration-200" style="transform:scale(${M.zoom / 100})">
+        ${arrows}
+        <span class="absolute bottom-2 right-2 text-xs bg-white/90 rounded-full px-2 py-1">${M.img + 1} / ${n}</span>
+        <div class="absolute bottom-2 left-2 flex items-center bg-white/90 rounded-full text-sm">
+          <button onclick="zoom(-25)" aria-label="Alejar" class="w-8 h-8">−</button><span class="w-12 text-center text-xs">${M.zoom}%</span><button onclick="zoom(25)" aria-label="Acercar" class="w-8 h-8">+</button>
+        </div>
+      </div>${thumbs}
+    </div>
+    <div class="flex flex-col">
+      <span class="text-xs font-semibold text-[#B08D57]">${x.cat === "Futsal" ? "Futsal / Losa" : "Fútbol / Gras"}</span>
+      <h2 class="fh text-3xl font-extrabold uppercase leading-tight pr-10">${esc(x.nombre)}</h2>
+      <h3 class="font-semibold mt-4 mb-2">Selecciona tu talla</h3>
+      <div class="grid gap-2" role="radiogroup">${x.tallas.length ? x.tallas.map((s, j) => `
+        <label class="flex items-center justify-between rounded-xl border-2 px-3 py-2.5 cursor-pointer transition-colors ${M.t === j ? "border-[#D4AF37] bg-[#F5F1E6]" : "border-[#e5e0d2] hover:border-[#B08D57]"}">
+          <span class="flex items-center gap-3"><input type="radio" name="talla" class="accent-[#D4AF37]" ${M.t === j ? "checked" : ""} onchange="M.t=${j};render()">Talla ${esc(s.t)}</span>
+          <span class="font-semibold">${money(s.p)}</span></label>`).join("") : `<p class="text-[#7A7A7A] text-sm">Consulta las tallas disponibles por WhatsApp.</p>`}</div>
+      <div class="mt-auto pt-5 sticky bottom-0 bg-white">
+        <div class="flex items-center justify-between border-t border-[#e5e0d2] pt-4">
+          <div><div class="text-xs text-[#7A7A7A]">${sel ? "Total" : "Desde"}</div><div class="text-2xl font-bold">${money(price * M.qty)}</div></div>
+          <div class="flex items-center border border-[#e5e0d2] rounded-full">
+            <button onclick="M.qty=Math.max(1,M.qty-1);render()" aria-label="Menos" class="w-10 h-10">−</button><span class="w-8 text-center font-semibold">${M.qty}</span><button onclick="M.qty=Math.min(20,M.qty+1);render()" aria-label="Más" class="w-10 h-10">+</button>
+          </div>
+        </div>
+        <button onclick="addCart()" ${sel ? "" : "disabled"} class="mt-3 w-full rounded-full bg-[#2B2B2B] text-white py-3 font-semibold hover:bg-[#B08D57] transition-colors">${sel ? "Agregar al pedido" : "Elige una talla para continuar"}</button>
+      </div>
+    </div></div>`;
+}
+function gal(d) { const n = S.p[M.i].imgs.length; M.img = (M.img + d + n) % n; M.zoom = 100; render(); }
+function zoom(d) { M.zoom = Math.min(300, Math.max(100, M.zoom + d)); render(); }
+function addCart() {
+  const x = S.p[M.i], s = x.tallas[M.t]; if (!s) return;
+  const key = x.id + "|" + s.t, f = C.find(c => c.key === key);
+  if (f) f.qty = Math.min(50, f.qty + M.qty);
+  else C.push({ key, nombre: x.nombre, talla: s.t, precio: s.p, qty: M.qty, nota: "", img: x.imgs[0] });
+  saveCart(); closeM(); toast("Agregado a tu pedido");
+}
+
+/* --- Carrito / checkout --- */
+const total = () => C.reduce((a, c) => a + c.precio * c.qty, 0);
+const count = () => C.reduce((a, c) => a + c.qty, 0);
+function bar() {
+  const b = $("#bar");
+  b.classList.toggle("hidden", !C.length);
+  b.textContent = `Ver pedido · ${count()} · ${money(total())}`;
+}
+function openCart() { mode = "cart"; render(); }
+function cartHTML() {
+  const inp = "w-full rounded-xl border border-[#e5e0d2] px-3 py-2.5 focus:border-[#D4AF37] outline-none bg-white";
+  const items = C.length ? C.map((c, i) => `
+    <div class="flex gap-3 py-3 border-b border-[#eee9da]">
+      <img src="${esc(c.img)}" alt="" class="w-16 h-16 rounded-lg object-cover bg-[#F5F1E6]">
+      <div class="flex-1 min-w-0">
+        <div class="fh font-extrabold uppercase text-lg leading-tight">${esc(c.nombre)}</div>
+        <div class="text-sm text-[#7A7A7A]">Talla ${esc(c.talla)} · ${money(c.precio)} c/u</div>
+        ${c.showNote || c.nota ? `<input value="${esc(c.nota)}" onchange="C[${i}].nota=this.value;saveCart()" maxlength="140" placeholder="Ej. color alternativo o detalle" aria-label="Nota" class="${inp} mt-2 text-sm">` : `<button onclick="C[${i}].showNote=true;render()" class="text-sm text-[#B08D57] mt-1 hover:underline">Agregar nota</button>`}
+        <div class="flex items-center justify-between mt-2">
+          <div class="flex items-center border border-[#e5e0d2] rounded-full text-sm">
+            <button onclick="qty(${i},-1)" aria-label="Menos" class="w-8 h-8">−</button><span class="w-7 text-center font-semibold">${c.qty}</span><button onclick="qty(${i},1)" aria-label="Más" class="w-8 h-8">+</button>
+          </div>
+          <button onclick="rm(${i})" class="text-sm text-[#7A7A7A] hover:text-[#2B2B2B] hover:underline">Quitar</button>
+        </div>
+      </div>
+    </div>`).join("") : `<p class="text-[#7A7A7A] py-8 text-center">Aún no agregaste zapatillas. Elige un modelo y su talla para armar tu pedido.</p>`;
+  const lines = C.map(c => `<div class="flex justify-between gap-3 text-sm py-1"><span>${c.qty}x ${esc(c.nombre.toUpperCase())} - Talla ${esc(c.talla)}</span><span class="shrink-0">${money(c.precio * c.qty)}</span></div>`).join("");
+  return `<div id="mbox" class="pop relative bg-white rounded-2xl max-w-5xl mx-auto p-4 md:p-6 shadow-2xl" role="dialog" aria-modal="true" aria-label="Tu pedido">${X}
+    <h2 class="fh text-3xl font-extrabold mb-4 pr-10">Tu pedido</h2>
+    <div class="grid md:grid-cols-5 gap-6">
+      <div class="md:col-span-3 space-y-6">
+        <section><h3 class="font-semibold mb-1">Carrito</h3>${items}
+          <button onclick="closeM()" class="mt-3 text-sm font-semibold text-[#B08D57] hover:underline">+ Agregar más productos</button></section>
+        <section><h3 class="font-semibold mb-2">Entrega (solo Delivery Huamanga)</h3>
+          <div class="rounded-xl bg-[#F5F1E6] p-3 text-sm mb-3">Entrega a domicilio en toda Huamanga (Coordinación de horario y punto exacto por WhatsApp)</div>
+          <label class="block text-sm mb-1" for="fz">Zona / Barrio / Referencia en Huamanga *</label>
+          <input id="fz" value="${esc(F.zona)}" oninput="F.zona=this.value;store.set('edumas_form',F)" list="zonas" placeholder="Ej. Centro, San Juan Bautista, Jesús Nazareno" class="${inp}">
+          <datalist id="zonas"><option>Centro</option><option>San Juan Bautista</option><option>Jesús Nazareno</option><option>Carmen Alto</option><option>Andrés Avelino Cáceres</option></datalist></section>
+        <section><h3 class="font-semibold mb-2">Datos del cliente</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="block text-sm mb-1" for="fn">Tu nombre *</label><input id="fn" value="${esc(F.nombre)}" oninput="F.nombre=this.value;store.set('edumas_form',F)" autocomplete="name" class="${inp}"></div>
+            <div><label class="block text-sm mb-1" for="fc">Celular de contacto</label><input id="fc" value="${esc(F.cel)}" oninput="F.cel=this.value;store.set('edumas_form',F)" inputmode="tel" autocomplete="tel" class="${inp}"></div>
+          </div></section>
+      </div>
+      <aside class="md:col-span-2"><div class="rounded-2xl bg-[#F5F1E6] p-4 md:sticky md:top-0">
+        <h3 class="font-semibold mb-2">Resumen del pedido</h3>
+        ${lines || `<p class="text-sm text-[#7A7A7A]">Sin productos.</p>`}
+        <div class="border-t border-[#d9d2bd] mt-3 pt-3 text-sm space-y-1">
+          <div class="flex justify-between"><span>Subtotal (PEN)</span><span>${money(total())}</span></div>
+          <div class="flex justify-between gap-3"><span>Modalidad</span><span class="text-right">Entrega en Huamanga - Por coordinar</span></div>
+        </div>
+        <div class="flex justify-between items-end mt-3"><span class="font-semibold">Total</span><span class="text-3xl font-extrabold">${money(total())}</span></div>
+      </div></aside>
+    </div>
+    <button onclick="sendWA()" ${C.length ? "" : "disabled"} class="mt-6 w-full rounded-2xl bg-[#16A34A] hover:bg-[#15803d] text-white py-3.5 px-4 transition-colors">
+      <span class="block font-bold text-lg">Enviar pedido por WhatsApp</span>
+      <span class="block text-sm opacity-90">Se abrirá WhatsApp con tu pedido listo para coordinar la entrega con EDUMAS.</span>
+    </button></div>`;
+}
+function qty(i, d) { C[i].qty = Math.min(50, Math.max(1, C[i].qty + d)); saveCart(); render(); }
+function rm(i) { C.splice(i, 1); saveCart(); render(); }
+function sendWA() {
+  F.nombre = (F.nombre || "").trim(); F.zona = (F.zona || "").trim();
+  if (!C.length) return toast("Tu pedido está vacío");
+  if (!F.nombre) { toast("Escribe tu nombre"); return $("#fn").focus(); }
+  if (!F.zona) { toast("Indica tu zona o referencia en Huamanga"); return $("#fz").focus(); }
+  const L = [`*NUEVO PEDIDO · ${STORE}*`, "", `*Cliente:* ${F.nombre}`, `*Celular:* ${(F.cel || "").trim() || "No indicado"}`,
+    "*Entrega:* Domicilio en Huamanga (por coordinar)", `*Zona / Referencia:* ${F.zona}`, "", "*Detalle del pedido:*"];
+  C.forEach((c, i) => {
+    L.push(`${i + 1}) ${c.qty}x ${c.nombre.toUpperCase()} - Talla ${c.talla} - ${money(c.precio)} c/u = ${money(c.precio * c.qty)}`);
+    if (c.nota && c.nota.trim()) L.push(`    Nota: ${c.nota.trim()}`);
+  });
+  L.push("", `*TOTAL: ${money(total())}*`, "", "Quedo atento(a) para coordinar el horario y el punto exacto de entrega. ¡Gracias!");
+  window.open(`https://api.whatsapp.com/send/?phone=${WA_NUMBER}&text=${encodeURIComponent(L.join("\n"))}`, "_blank", "noopener");
+}
+
+/* --- Compartir --- */
+async function share() {
+  const data = { title: "EDUMAS · Calzado deportivo", text: "Mira el catálogo de EDUMAS: futsal losa y fútbol gras.", url: baseUrl() };
+  if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e.name === "AbortError") return; } }
+  mode = "share"; render();
+}
+function shareHTML() {
+  const u = baseUrl(), t = "Mira el catálogo de EDUMAS: futsal losa y fútbol gras.";
+  const b = "flex items-center justify-center rounded-xl border border-[#e5e0d2] py-3 font-semibold hover:border-[#B08D57] transition-colors";
+  return `<div id="mbox" class="pop relative bg-white rounded-2xl max-w-sm mx-auto mt-24 p-5 shadow-2xl" role="dialog" aria-modal="true" aria-label="Compartir">${X}
+    <h2 class="fh text-2xl font-extrabold mb-3 pr-10">Compartir catálogo</h2>
+    <input readonly value="${esc(u)}" onfocus="this.select()" aria-label="Enlace" class="w-full rounded-xl border border-[#e5e0d2] px-3 py-2.5 text-sm mb-3">
+    <div class="grid gap-2">
+      <button onclick="copyLink()" class="${b}">Copiar enlace</button>
+      <a target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?text=${encodeURIComponent(t + " " + u)}" class="${b} !border-[#16A34A] !text-[#16A34A]">Compartir en WhatsApp</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}" class="${b}">Compartir en Facebook</a>
+    </div></div>`;
+}
+async function copyLink() {
+  const u = baseUrl();
+  try { await navigator.clipboard.writeText(u); toast("Enlace copiado"); }
+  catch (e) { const i = document.querySelector("#modal input"); i.select(); document.execCommand("copy"); toast("Enlace copiado"); }
+}
+
+/* ============ NAVEGACIÓN (?ver=slug) ============ */
+function syncUrl() {
+  const v = location.hash.slice(1);
+  const i = v ? S.p.findIndex(p => p.slug === v) : -1;
+  if (i >= 0) openP(i, false); else if (mode === "view") closeM(true);
+}
+window.addEventListener("popstate", syncUrl);window.addEventListener("hashchange", syncUrl);
+
+/* ============ INICIO ============ */
+(async function init() {
+  await loadProducts();
+  draw(); bar(); syncUrl();
+})();
+</script>
+</body>
+</html>
